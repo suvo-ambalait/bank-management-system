@@ -16,7 +16,7 @@ public abstract class Account {
 
     public String getAccountNumber() {
         return accountNumber;
-    };
+    }
 
     public String getAccountHolderName() {
         return accountHolderName;
