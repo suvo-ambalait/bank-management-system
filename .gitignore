@@ -1,0 +1,27 @@
+# Compiled class files
+*.class
+bin/
+out/
+build/
+target/
+
+# Database credentials (keep secrets out of git)
+db.properties
+
+# Libraries (download separately)
+lib/*.jar
+
+# Logs
+*.log
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS files
+.DS_Store
+Thumbs.db
