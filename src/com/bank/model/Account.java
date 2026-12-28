@@ -94,6 +94,19 @@ public abstract class Account {
     }
 
     /**
+     * Updates the account holder's name
+     * 
+     * @param newName The new name of the account holder. Must not be null or empty.
+     * @throws IllegalArgumentException if the new name is null or empty
+     */
+    public void updateAccountHolderName(String newName) {
+        if(newName == null || newName.trim().isEmpty()) {
+            throw new IllegalArgumentException("Account holder name cannot be null or empty.");
+        }
+        this.accountHolderName = newName;
+    }
+
+    /**
      * Displays the details of the account
      */
     public abstract void displayAccountDetails();
