@@ -100,10 +100,14 @@ public abstract class Account {
      * @throws IllegalArgumentException if the new name is null or empty
      */
     public void updateAccountHolderName(String newName) {
-        if(newName == null || newName.trim().isEmpty()) {
+        this.accountHolderName = validateName(newName);
+    }
+
+    private String validateName(String name) {
+        if(name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Account holder name cannot be null or empty.");
         }
-        this.accountHolderName = newName;
+        return name.trim();
     }
 
     /**
