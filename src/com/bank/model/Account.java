@@ -3,29 +3,70 @@ package com.bank.model;
 import com.bank.exception.InsufficientBalanceException;
 import com.bank.exception.InvalidAmountException;
 
+/**
+ * Base class for all bank accounts
+ * 
+ * Holds the data every account shares (account number, account holder name, and
+ * balance) and provides methods to deposit and withdraw money.
+ */
+
 public abstract class Account {
+    /** Unique account number. Never change after account is created */
     private final String accountNumber;
+
+    /** Full name of the account holder */
     private String accountHolderName;
+
+    /** Current balance. Changed only by deposit() and withdraw() */
     private double balance;
 
-    Account(String accountNumber, String accountHolderName, double initialBalance) {
+    /**
+     * Creates an account with the given details
+     * 
+     * @param accountNumber     Unique account number
+     * @param accountHolderName full name of the account holder
+     * @param initialBalance    Initial balance of the account. Must be
+     *                          non-negative.
+     */
+    protected Account(String accountNumber, String accountHolderName, double initialBalance) {
         this.accountNumber = accountNumber;
         this.accountHolderName = accountHolderName;
         this.balance = initialBalance;
     }
 
+    /**
+     * Returns the unique account number of this account
+     * 
+     * @return account number of this account
+     */
     public String getAccountNumber() {
         return accountNumber;
     }
 
+    /**
+     * Returns the full name of the account holder
+     * 
+     * @return full name of the account holder
+     */
     public String getAccountHolderName() {
         return accountHolderName;
     }
 
+    /**
+     * Returns the current balance of the account
+     * 
+     * @return current balance of the account
+     */
     public double getBalance() {
         return balance;
     }
 
+    /**
+     * Deposits the specified amount into the account
+     * 
+     * @param amount The amount to deposit. Must be positive.
+     * @throws InvalidAmountException if the amount is not positive
+     */
     public void deposit(double amount) throws InvalidAmountException {
         if (amount <= 0) {
             throw new InvalidAmountException("Invalid deposit amount. Please enter a positive value.");
@@ -33,6 +74,15 @@ public abstract class Account {
         balance += amount;
     }
 
+    /**
+     * Withdraws the specified amount from the account
+     * 
+     * @param amount The amount to withdraw. Must be positive and not exceed the
+     *               current balance.
+     * @throws InvalidAmountException       if the amount is not positive
+     * @throws InsufficientBalanceException if the amount exceeds the current
+     *                                      balance
+     */
     public void withdraw(double amount) throws InvalidAmountException, InsufficientBalanceException {
         if (amount <= 0) {
             throw new InvalidAmountException("Invalid withdrawal amount. Please enter a positive value.");
@@ -43,5 +93,8 @@ public abstract class Account {
         balance -= amount;
     }
 
+    /**
+     * Displays the details of the account
+     */
     public abstract void displayAccountDetails();
 }
