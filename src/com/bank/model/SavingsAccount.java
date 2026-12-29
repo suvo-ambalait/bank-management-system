@@ -19,7 +19,7 @@ public class SavingsAccount extends Account {
             throw new IllegalArgumentException(
                     "Initial balance must be at least " + MINIMUM_BALANCE + " to open an account.");
         }
-        if(interestRate < 0) {
+        if (interestRate < 0) {
             throw new IllegalArgumentException("Interest rate cannot be negative.");
         }
 
@@ -35,6 +35,13 @@ public class SavingsAccount extends Account {
         return getBalance() * interestRate / 100;
     }
 
+    public void applyInterest() throws InvalidAmountException {
+        double interest = calculateInterest();
+        if (interest > 0) {
+            deposit(interest);
+        }
+    }
+
     @Override
     public void displayAccountDetails() {
         System.out.println("Savings Account Details:");
@@ -43,7 +50,5 @@ public class SavingsAccount extends Account {
         System.out.println("Balance: " + getBalance());
         System.out.println("Interest Rate: " + interestRate);
     }
-
-
 
 }
