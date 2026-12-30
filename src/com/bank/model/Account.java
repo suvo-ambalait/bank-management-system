@@ -104,6 +104,16 @@ public abstract class Account {
     }
 
     /**
+     * Returns the amount that can be withdrawn from the account. This method can
+     * be overridden by subclasses to implement specific withdrawal rules.
+     * 
+     * @return The withdrawable amount
+     */
+    protected double getWithdrawableAmount() {
+        return balance;
+    }
+
+    /**
      * Validates the account holder's name
      * 
      * @param name The name to validate
