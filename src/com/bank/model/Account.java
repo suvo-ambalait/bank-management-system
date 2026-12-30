@@ -112,7 +112,7 @@ public abstract class Account {
      */
 
     private String validateName(String name) {
-        if(name == null || name.trim().isEmpty()) {
+        if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Account holder name cannot be null or empty.");
         }
         return name.trim();
