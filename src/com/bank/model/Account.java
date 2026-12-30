@@ -87,7 +87,7 @@ public abstract class Account {
         if (amount <= 0) {
             throw new InvalidAmountException("Invalid withdrawal amount. Please enter a positive value.");
         }
-        if (amount > balance) {
+        if (amount > getWithdrawableAmount()) {
             throw new InsufficientBalanceException("Insufficient balance for the withdrawal.");
         }
         balance -= amount;
