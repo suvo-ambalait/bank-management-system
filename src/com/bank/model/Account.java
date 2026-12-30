@@ -103,6 +103,14 @@ public abstract class Account {
         this.accountHolderName = validateName(newName);
     }
 
+    /**
+     * Validates the account holder's name
+     * 
+     * @param name The name to validate
+     * @return The trimmed name if valid
+     * @throws IllegalArgumentException if the name is null or empty
+     */
+
     private String validateName(String name) {
         if(name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Account holder name cannot be null or empty.");
