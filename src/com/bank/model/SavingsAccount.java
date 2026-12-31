@@ -43,6 +43,12 @@ public class SavingsAccount extends Account {
     }
 
     @Override
+    protected double getWithdrawableAmount() {
+        return getBalance() - MINIMUM_BALANCE;
+    }
+
+
+    @Override
     public void displayAccountDetails() {
         System.out.println("Savings Account Details:");
         System.out.println("Account Number: " + getAccountNumber());
