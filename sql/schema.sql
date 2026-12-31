@@ -1,0 +1,2 @@
+CREATE DATABASE IF NOT EXISTS bank_db;
+USE bank_db;
